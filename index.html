@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Hunter Read" />
+  <title>Read Like a Hunter</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">Reading System</p>
+      <h1>Read Like a Hunter</h1>
+      <p class="subtitle">Target what matters. Extract what changes action. Ignore the rest.</p>
+      <div class="hero-pills">
+        <button class="pill active" data-view="hunt">Hunt</button>
+        <button class="pill" data-view="extract">Extract</button>
+        <button class="pill" data-view="library">Library</button>
+        <button class="pill" data-view="review">Review</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel active" id="view-hunt">
+        <div class="card">
+          <h2>Reading Target</h2>
+          <div class="grid">
+            <label>
+              Source / Title
+              <input id="sourceTitle" type="text" placeholder="Book, article, PDF, report..." />
+            </label>
+            <label>
+              Author / Source
+              <input id="sourceAuthor" type="text" placeholder="Author or publication" />
+            </label>
+            <label>
+              Reading Mode
+              <select id="readingMode">
+                <option value="Tactical">Tactical</option>
+                <option value="Structural">Structural</option>
+                <option value="Narrative">Narrative</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select id="readingStatus">
+                <option value="Active">Active</option>
+                <option value="Paused">Paused</option>
+                <option value="Finished">Finished</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Hunt Objective
+            <textarea id="huntObjective" rows="3" placeholder="What are you hunting for in this reading? Example: decision rules for negotiation, models for catalyst evaluation, stronger narrative framing..."></textarea>
+          </label>
+          <label>
+            Target Triggers
+            <textarea id="targetTriggers" rows="3" placeholder="Examples: heuristics, mistakes, frameworks, decision rules, patterns, language worth stealing..."></textarea>
+          </label>
+          <div class="button-row">
+            <button id="saveTargetBtn" class="primary">Save Reading Target</button>
+            <button id="resetTargetBtn" class="secondary">Clear</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Live Hunt Session</h2>
+          <div class="timer-grid">
+            <div class="metric">
+              <span class="metric-label">Elapsed</span>
+              <span id="timerDisplay" class="metric-value">00:00:00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Current Source</span>
+              <span id="currentSource" class="metric-value small">No active target</span>
+            </div>
+          </div>
+          <div class="button-row">
+            <button id="startTimerBtn" class="primary">Start Hunt</button>
+            <button id="pauseTimerBtn" class="secondary">Pause</button>
+            <button id="stopTimerBtn" class="secondary">Stop & Log Session</button>
+          </div>
+          <label>
+            Session Notes
+            <textarea id="sessionNotes" rows="4" placeholder="What are you noticing while reading? Keep this raw and fast."></textarea>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Hunter Prompts</h2>
+          <div class="prompt-list">
+            <div class="prompt-item">What here changes how I act?</div>
+            <div class="prompt-item">What rule or pattern is actually worth keeping?</div>
+            <div class="prompt-item">What section is filler and should be skipped?</div>
+            <div class="prompt-item">What can be applied in the next 24 hours?</div>
+            <div class="prompt-item">What language is worth reusing in my own work?</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="view-extract">
+        <div class="card">
+          <h2>Extract Insight</h2>
+          <div class="grid">
+            <label>
+              Source
+              <select id="extractSource"></select>
+            </label>
+            <label>
+              Type
+              <select id="insightType">
+                <option value="Heuristic">Heuristic</option>
+                <option value="Framework">Framework</option>
+                <option value="Pattern">Pattern</option>
+                <option value="Mistake">Mistake</option>
+                <option value="Quote / Language">Quote / Language</option>
+                <option value="Action">Action</option>
+              </select>
+            </label>
+            <label>
+              Page / Location
+              <input id="pageLocation" type="text" placeholder="Page, chapter, section, timestamp..." />
+            </label>
+            <label>
+              Application Horizon
+              <select id="applicationHorizon">
+                <option value="Today">Today</option>
+                <option value="This Week">This Week</option>
+                <option value="Longer-Term">Longer-Term</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Extracted Insight
+            <textarea id="insightText" rows="4" placeholder="Write the useful thing, not the whole passage."></textarea>
+          </label>
+          <label>
+            Why It Matters
+            <textarea id="whyItMatters" rows="3" placeholder="Why is this high leverage?"></textarea>
+          </label>
+          <label>
+            Next Action
+            <textarea id="nextAction" rows="3" placeholder="What will you do with this?"></textarea>
+          </label>
+          <div class="button-row">
+            <button id="saveInsightBtn" class="primary">Save Insight</button>
+            <button id="copyInsightBtn" class="secondary">Copy Latest</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Extraction Rule</h2>
+          <p class="helper-text">Do not summarize the chapter. Capture only what improves decisions, communication, models, or execution.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="view-library">
+        <div class="card">
+          <div class="card-header">
+            <h2>Reading Targets</h2>
+            <input id="targetSearch" type="search" placeholder="Search targets..." />
+          </div>
+          <div id="targetsList" class="stack-list empty-state">No reading targets yet.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Insights Library</h2>
+            <input id="insightSearch" type="search" placeholder="Search insights..." />
+          </div>
+          <div id="insightsList" class="stack-list empty-state">No insights yet.</div>
+        </div>
+      </section>
+
+      <section class="panel" id="view-review">
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <span class="stat-label">Targets</span>
+            <span id="statTargets" class="stat-value">0</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Insights</span>
+            <span id="statInsights" class="stat-value">0</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Sessions</span>
+            <span id="statSessions" class="stat-value">0</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Actionable Today</span>
+            <span id="statToday" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Apply Within 24 Hours</h2>
+          <div id="todayActions" class="stack-list empty-state">No “Today” actions yet.</div>
+        </div>
+
+        <div class="card">
+          <h2>Export / Reset</h2>
+          <div class="button-row">
+            <button id="exportBtn" class="primary">Export JSON</button>
+            <label for="importFile" class="button-like secondary">Import JSON</label>
+            <input id="importFile" type="file" accept=".json" hidden />
+            <button id="seedBtn" class="secondary">Load Demo Data</button>
+            <button id="resetAllBtn" class="danger">Reset App</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
